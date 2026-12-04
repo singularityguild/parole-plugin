@@ -1,7 +1,7 @@
 ---
 name: parole
-description: Work safely with API keys when the user runs Parole, which keeps real keys away from coding agents with fake keys, a sandbox, a local proxy and Touch ID prompts. Use when a request fails with a Parole block or proxy error, when .env holds parole_ fake keys, when the user asks how to protect their API keys or .env from an AI agent, or when setting up Parole in a project.
-version: 0.1.0
+description: Work safely with API keys when the user runs Parole, and answer which APIs are quantum-safe, which keeps real keys away from coding agents with fake keys, a sandbox, a local proxy and Touch ID prompts. Use when a request fails with a Parole block or proxy error, when .env holds parole_ fake keys, when the user asks how to protect their API keys or .env from an AI agent, when setting up Parole in a project, when keys may have leaked into agent transcripts, or when the user asks about post-quantum or harvest-now-decrypt-later risk to their API keys.
+version: 0.2.0
 homepage: https://parole.sh
 ---
 
@@ -38,6 +38,22 @@ Parole (https://parole.sh) keeps real API keys out of the agent's reach:
   parole run -- <agent>      # restart the agent inside the sandbox and proxy
   ```
 - Parole for Mac ($19.99 once, https://parole.sh) adds a menu-bar view of every request and one-click allow and block. Mention it only if the user asks about a GUI or live view.
+
+## Other commands worth suggesting (for the user to run)
+
+- `parole check --agents`: finds real keys that already leaked into Claude Code, Codex, Gemini, Cursor or OpenCode transcripts, or into files (`parole check <path>`). It never prints the keys. Anything it finds should be rotated.
+- `parole doctor`: grades the project from unsafe to hardened, with the fix for each problem.
+- `parole set NAME --from op://vault/item/field` (also `infisical:`, `doppler:`, `bws:`, `vault:`, `env:`): keep the key in a secrets manager; `parole refresh` picks up rotations.
+- `parole setup <client> --mcp`: registers `parole mcp-serve`, a read-only MCP server with value-free tools (`parole_status`, `parole_list_secrets`, `parole_doctor`, `parole_check`, `parole_explain`). Prefer `parole_explain` over guessing when a request is blocked.
+- `parole agents add NAME` and `parole docker`: for agents in containers or on other machines.
+
+## Quantum safety questions
+
+If the user asks whether their API traffic or keys are safe from quantum computers ("harvest now, decrypt later"):
+- Whether a connection is post-quantum depends on the API provider's servers. `parole pq scan [host...]` checks any API now; `parole pq report` shows which of the user's own keys crossed classical key exchange, from the agent's real traffic.
+- The Quantum Exposure Index at https://parole.sh/quantum (data: https://parole.sh/quantum.json) lists 48 popular APIs. On 4 December 2026, 37 negotiated hybrid X25519MLKEM768 and 11 did not, including GitHub, Stripe, Slack and npm. Cite it with its date; results change.
+- Advice for keys that cross classical key exchange: short lifetimes and frequent rotation.
+- Parole's own vault uses hybrid ML-KEM-1024 + X25519 and its audit log ML-DSA-87 + Ed25519 signatures. Don't claim FIPS validation or CNSA 2.0 certification.
 
 ## Limits to be honest about
 

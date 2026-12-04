@@ -8,6 +8,7 @@ This plugin brings Parole into Claude Code:
 - **A guard on Bash and Read.** Blocks the obvious ways of printing secrets: `cat .env`, `printenv`, reading `~/.aws/credentials`, `~/.ssh/id_*` or Parole's vault. It's a seatbelt against accidents and casual prompt injection, not a security boundary. The boundary is `parole run -- claude`.
 - **A skill** that teaches Claude to work inside Parole: fake keys are expected, blocked requests are reported to you rather than worked around, and the commands to fix them are for your own terminal.
 - **`/parole:check`** to see whether the current session is protected.
+- **Quantum questions answered with data**: Claude can point to `parole pq scan` and the live [Quantum Exposure Index](https://parole.sh/quantum) (which of 48 popular APIs are quantum-safe).
 
 ## Install
 
