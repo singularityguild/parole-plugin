@@ -1,0 +1,10 @@
+{
+  "name": "parole",
+  "displayName": "Parole",
+  "version": "0.1.0",
+  "description": "Keep your real API keys away from Claude Code. Warns when a session isn't protected by Parole, blocks commands that would print secrets, and teaches Claude to work with Parole's fake keys, proxy and Touch ID prompts.",
+  "author": { "name": "Parole" },
+  "homepage": "https://parole.sh",
+  "license": "MIT-0",
+  "keywords": ["security", "secrets", "api-keys", "sandbox", "dotenv"]
+}

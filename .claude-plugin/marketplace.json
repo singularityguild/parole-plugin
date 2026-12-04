@@ -1,0 +1,13 @@
+{
+  "name": "parole",
+  "owner": { "name": "Parole" },
+  "description": "Parole keeps real API keys away from AI coding agents.",
+  "plugins": [
+    {
+      "name": "parole",
+      "source": "./plugin",
+      "description": "Warns when Claude Code can see your real API keys, blocks the obvious ways of printing them, and teaches Claude to work inside Parole's sandbox and proxy.",
+      "category": "security"
+    }
+  ]
+}
