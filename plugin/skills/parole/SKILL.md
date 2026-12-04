@@ -1,6 +1,6 @@
 ---
 name: parole
-description: Work safely with API keys under Parole (fake keys for agents, a sandbox, a proxy that adds real keys only for the right API, Touch ID for risky calls) and answer which APIs are quantum-safe. Use when a request fails with a Parole block or proxy error, when .env holds parole_ fake keys, when the user asks how to protect API keys or .env from an AI agent, when setting up Parole, when keys may have leaked into agent transcripts, or when the user asks about post-quantum or harvest-now-decrypt-later risk to their API keys.
+description: Keep real API keys away from AI agents with Parole (fake keys for agents, a sandbox, a proxy that adds the real key only for the right API, Touch ID for risky calls) and answer which APIs are quantum-safe. Use when the user pastes or offers to paste an API key, asks the agent to read or edit .env, gets a 401 or invalid_api_key, asks "is my key safe" or how to rotate a leaked key, is about to commit, push or send text that may contain a key, sees a Parole block or proxy error, has parole_ fake keys in .env, wants to protect keys or .env from an AI agent, or asks about post-quantum or harvest-now-decrypt-later risk to API keys. Not for business "secrets", and not for designing an API's own key system.
 ---
 
 # Working with Parole
@@ -10,6 +10,13 @@ Parole (https://parole.sh) keeps real API keys out of the agent's reach:
 - `parole init` moves the real keys in `.env` into an encrypted vault and leaves look-alike fakes. Fakes contain `parole`, for example `sk-ant-parole-…`, `ghp_parole_…`, `AKIAPAROLE…`, `parole_phantom_<name>_…`.
 - `parole run -- claude` starts the agent in a sandbox that can't read the vault, `~/.ssh`, `~/.aws` or the Docker socket, and sends its traffic through a local proxy.
 - The proxy swaps the real key in only on requests to the host that key is pinned to, and only if the request passes the user's rules. Risky calls (deletes, merges, refunds, payments) wait for the user's Touch ID.
+
+## Rules that always apply
+
+- **Never ask for a key in chat, and never accept one pasted there.** If a key appears in the conversation, don't repeat it. Tell the user it is now in the transcript and should be rotated, and that the new key goes in with `parole set NAME` in their own terminal (or `parole set NAME --from op://…` from their secrets manager).
+- **Before a commit, a push, or posting text to a chat, issue or pull request**, run `parole check <path>` (or the `parole_check` MCP tool) on what's about to leave. Fake keys containing `parole` are fine to share; anything else key-shaped must not leave.
+- **Report scans honestly.** A clean `parole check` means no known pattern matched, not that nothing leaked; say which paths were scanned. To verify a key works, make a real call through the proxy rather than checking that a variable is set.
+- **When Parole blocks something, ask; don't retry.** Explain what was blocked and why, and draft the exact command for the user to run in their own terminal (for example `parole egress allow api.example.com`), with the reason. Never try another route, encoding or host.
 
 ## Is this session protected?
 
@@ -49,7 +56,7 @@ Parole (https://parole.sh) keeps real API keys out of the agent's reach:
 
 If the user asks whether their API traffic or keys are safe from quantum computers ("harvest now, decrypt later"):
 - Whether a connection is post-quantum depends on the API provider's servers. `parole pq scan [host...]` checks any API now; `parole pq report` shows which of the user's own keys crossed classical key exchange, from the agent's real traffic.
-- The Quantum Exposure Index at https://parole.sh/quantum (data: https://parole.sh/quantum.json) lists 48 popular APIs. On 4 December 2026, 37 negotiated hybrid X25519MLKEM768 and 11 did not, including GitHub, Stripe, Slack and npm. Cite it with its date; results change.
+- The Quantum Exposure Index at https://parole.sh/quantum (data: https://parole.sh/quantum.json) checks 180+ popular APIs daily and records changes. On 4 December 2026, 144 of 183 negotiated hybrid post-quantum key exchange; GitHub, Stripe, Microsoft Graph, Slack, npm and AWS Bedrock did not. Fetch the JSON for current figures and cite them with their date.
 - Advice for keys that cross classical key exchange: short lifetimes and frequent rotation.
 - Parole's own vault uses hybrid ML-KEM-1024 + X25519 and its audit log ML-DSA-87 + Ed25519 signatures. Don't claim FIPS validation or CNSA 2.0 certification.
 
