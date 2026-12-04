@@ -1,6 +1,6 @@
 ---
 name: parole
-description: Work safely with API keys when the user runs Parole, and answer which APIs are quantum-safe, which keeps real keys away from coding agents with fake keys, a sandbox, a local proxy and Touch ID prompts. Use when a request fails with a Parole block or proxy error, when .env holds parole_ fake keys, when the user asks how to protect their API keys or .env from an AI agent, when setting up Parole in a project, when keys may have leaked into agent transcripts, or when the user asks about post-quantum or harvest-now-decrypt-later risk to their API keys.
+description: Work safely with API keys under Parole (fake keys for agents, a sandbox, a proxy that adds real keys only for the right API, Touch ID for risky calls) and answer which APIs are quantum-safe. Use when a request fails with a Parole block or proxy error, when .env holds parole_ fake keys, when the user asks how to protect API keys or .env from an AI agent, when setting up Parole, when keys may have leaked into agent transcripts, or when the user asks about post-quantum or harvest-now-decrypt-later risk to their API keys.
 ---
 
 # Working with Parole
