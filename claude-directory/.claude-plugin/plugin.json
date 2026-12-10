@@ -1,0 +1,22 @@
+{
+  "name": "parole",
+  "displayName": "Parole",
+  "version": "0.4.0",
+  "description": "Keep your real API keys away from Claude Code. Teaches Claude to work with Parole's fake keys, sandbox, proxy and Touch ID prompts, check whether a session is protected, and scan for leaked keys before commits and posts. Skills only: the protection itself is the free, open-source parole CLI (parole run -- claude).",
+  "author": {
+    "name": "Singularity Guild",
+    "url": "https://parole.sh"
+  },
+  "homepage": "https://parole.sh",
+  "license": "MIT-0",
+  "keywords": [
+    "api-keys",
+    "dotenv",
+    "post-quantum",
+    "quantum",
+    "sandbox",
+    "secrets",
+    "security"
+  ],
+  "repository": "https://github.com/singularityguild/parole-plugin"
+}
