@@ -29,6 +29,21 @@ parole run -- claude       # start Claude Code inside the sandbox and proxy
 
 The CLI is free and open source. [Parole for Mac](https://parole.sh) ($19.99 once) adds a menu-bar view of every request.
 
+## Codex, Cursor and other agents
+
+`agent-plugin/` is the same skills plus Parole's MCP server (`parole mcp-serve`) in the open [Agent Plugins](https://agent-plugins.org) format, which Codex and Cursor load. It has no hooks, so there's no session check or Bash guard; the protection is still `parole run -- <agent>`.
+
+Codex:
+
+```
+codex plugin marketplace add singularityguild/parole-plugin
+codex plugin add parole@parole
+```
+
+Cursor: copy `agent-plugin/` to `~/.cursor/plugins/local/parole`, or install Parole from the plugin directory once it's listed.
+
+The MCP server needs the `parole` CLI on your `PATH` (`brew install --formula singularityguild/tap/parole` or `cargo install parole`). `tools/package.sh` builds upload ZIPs for plugin directories.
+
 ## OpenClaw
 
 The skill is also on ClawHub: `npx clawhub install @logic/parole`.

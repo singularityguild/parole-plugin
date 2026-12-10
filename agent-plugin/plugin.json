@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "parole",
+  "version": "0.4.0",
+  "description": "Keep your real API keys away from AI coding agents. Teaches the agent to work with Parole's fake keys, sandbox, proxy and Touch ID prompts, checks whether a session is protected, and scans for leaked keys before commits and posts.",
+  "author": {
+    "name": "Singularity Guild",
+    "email": "support@parole.sh",
+    "url": "https://parole.sh"
+  },
+  "homepage": "https://parole.sh",
+  "repository": "https://github.com/singularityguild/parole-plugin",
+  "license": "MIT-0",
+  "keywords": [
+    "api-keys",
+    "dotenv",
+    "secrets",
+    "security",
+    "sandbox",
+    "mcp",
+    "post-quantum"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Parole",
+        "shortDescription": "Keep real API keys away from coding agents",
+        "developerName": "Singularity Guild",
+        "category": "Developer Tools",
+        "websiteURL": "https://parole.sh",
+        "privacyPolicyURL": "https://parole.sh/terms",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "defaultPrompt": [
+          "Is this session protected by Parole?",
+          "Check this repo for leaked API keys before I push",
+          "Set up Parole for this project's .env"
+        ]
+      }
+    }
+  }
+}
