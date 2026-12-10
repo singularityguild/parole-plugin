@@ -14,7 +14,7 @@ Parole (https://parole.sh) keeps real API keys out of the agent's reach:
 ## Rules that always apply
 
 - **Never ask for a key in chat, and never accept one pasted there.** If a key appears in the conversation, don't repeat it. Tell the user it is now in the transcript and should be rotated, and that the new key goes in with `parole set NAME` in their own terminal (or `parole set NAME --from op://…` from their secrets manager).
-- **Before a commit, a push, or posting text to a chat, issue or pull request**, run `parole check <path>` (or the `parole_check` MCP tool) on what's about to leave. Fake keys containing `parole` are fine to share; anything else key-shaped must not leave.
+- **Before a commit, a push, or posting text to a chat, issue or pull request**, run `parole check <path>` on what's about to leave. Fake keys containing `parole` are fine to share; anything else key-shaped must not leave.
 - **Report scans honestly.** A clean `parole check` means no known pattern matched, not that nothing leaked; say which paths were scanned. To verify a key works, make a real call through the proxy rather than checking that a variable is set.
 - **When Parole blocks something, ask; don't retry.** Explain what was blocked and why, and draft the exact command for the user to run in their own terminal (for example `parole egress allow api.example.com`), with the reason. Never try another route, encoding or host.
 
@@ -49,7 +49,6 @@ Parole (https://parole.sh) keeps real API keys out of the agent's reach:
 - `parole check --agents`: finds real keys that already leaked into Claude Code, Codex, Gemini, Cursor or OpenCode transcripts, or into files (`parole check <path>`). It never prints the keys. Anything it finds should be rotated.
 - `parole doctor`: grades the project from unsafe to hardened, with the fix for each problem.
 - `parole set NAME --from op://vault/item/field` (also `infisical:`, `doppler:`, `bws:`, `vault:`, `env:`): keep the key in a secrets manager; `parole refresh` picks up rotations.
-- `parole setup <client> --mcp`: registers `parole mcp-serve`, a read-only MCP server with value-free tools (`parole_status`, `parole_list_secrets`, `parole_doctor`, `parole_check`, `parole_explain`). Prefer `parole_explain` over guessing when a request is blocked.
 - `parole agents add NAME` and `parole docker`: for agents in containers or on other machines.
 
 ## Quantum safety questions
