@@ -17,6 +17,5 @@
     "sandbox",
     "secrets",
     "security"
-  ],
-  "repository": "https://github.com/singularityguild/parole-plugin"
+  ]
 }
