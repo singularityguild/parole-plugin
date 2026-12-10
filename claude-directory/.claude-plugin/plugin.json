@@ -18,5 +18,9 @@
     "secrets",
     "security"
   ],
-  "repository": "https://github.com/singularityguild/parole-plugin"
+  "repository": "https://github.com/singularityguild/parole-plugin",
+  "privacyPolicyUrl": "https://parole.sh/terms",
+  "termsOfServiceUrl": "https://parole.sh/terms",
+  "supportUrl": "https://github.com/singularityguild/parole/issues",
+  "documentationUrl": "https://github.com/singularityguild/parole#readme"
 }
