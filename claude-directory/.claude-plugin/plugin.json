@@ -2,7 +2,7 @@
   "name": "parole",
   "displayName": "Parole",
   "version": "0.4.0",
-  "description": "Claude never sees your real API keys. Parole gives it fake keys that still work, a sandbox it can't read secrets from, and a proxy that adds the real key only for the right API, with Touch ID before anything risky. This plugin teaches Claude the rules: no keys in chat, a leak scan before every commit, and no sneaking around a block.",
+  "description": "Give Claude fake API keys that work, and keep the real ones locked in an encrypted vault it can never read. Parole's proxy adds the real key only on requests to the right API, and asks for your Touch ID before deletes, payments or merges. If a key leaks, the agent never had it.",
   "author": {
     "name": "Singularity Guild"
   },
