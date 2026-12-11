@@ -2,7 +2,7 @@
   "name": "parole",
   "displayName": "Parole",
   "version": "0.4.0",
-  "description": "Keep your real API keys away from Claude Code. Teaches Claude to work with Parole's fake keys, sandbox, proxy and Touch ID prompts, check whether a session is protected, and scan for leaked keys before commits and posts. Skills only: the protection itself is the free, open-source Parole command-line tool.",
+  "description": "Claude never sees your real API keys. Parole gives it fake keys that still work, a sandbox it can't read secrets from, and a proxy that adds the real key only for the right API, with Touch ID before anything risky. This plugin teaches Claude the rules: no keys in chat, a leak scan before every commit, and no sneaking around a block.",
   "author": {
     "name": "Singularity Guild"
   },
